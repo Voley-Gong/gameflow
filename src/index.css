@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/* React Flow 基础样式 */
+@import "reactflow/dist/style.css";
+
+/* 自定义暗色主题 */
+:root {
+  --gf-bg: #0f1117;
+  --gf-surface: #1a1d27;
+  --gf-border: #2a2d3a;
+  --gf-text: #e1e4ed;
+  --gf-text-muted: #8b8fa3;
+  --gf-accent: #6366f1;
+  --gf-green: #22c55e;
+  --gf-orange: #f97316;
+  --gf-blue: #3b82f6;
+  --gf-purple: #a855f7;
+}
+
+body {
+  margin: 0;
+  background: var(--gf-bg);
+  color: var(--gf-text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* React Flow 暗色主题覆盖 */
+.react-flow__background {
+  background: var(--gf-bg) !important;
+}
+
+.react-flow__minimap {
+  background: var(--gf-surface) !important;
+  border: 1px solid var(--gf-border) !important;
+  border-radius: 8px !important;
+}
+
+.react-flow__controls {
+  border: 1px solid var(--gf-border) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+
+.react-flow__controls button {
+  background: var(--gf-surface) !important;
+  color: var(--gf-text) !important;
+  border-bottom: 1px solid var(--gf-border) !important;
+}
+
+.react-flow__controls button:hover {
+  background: var(--gf-border) !important;
+}
+
+/* 自定义连线样式 */
+.react-flow__edge-path.data-flow {
+  stroke: #6366f1;
+  stroke-width: 2;
+}
+
+.react-flow__edge-path.dependency {
+  stroke: #f59e0b;
+  stroke-width: 2;
+  stroke-dasharray: 8 4;
+}
+
+.react-flow__edge-path.reference {
+  stroke: #22c55e;
+  stroke-width: 2;
+  stroke-dasharray: 2 4;
+}
+
+.react-flow__edge-path.event-trigger {
+  stroke: #ef4444;
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
+}
+
+/* 侧边栏滚动条 */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: var(--gf-border);
+  border-radius: 4px;
+}
+
+/* 节点拖拽预览 */
+.dragging-node {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
